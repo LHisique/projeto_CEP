@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Consulta CEP</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet" />
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            min-height: 100vh;
+            background-color: #0f0f0f;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Outfit', sans-serif;
+            padding: 2rem;
+        }
+
+        .card {
+            background: #1a1a1a;
+            border: 1px solid #2a2a2a;
+            border-radius: 24px;
+            padding: 3rem 2.5rem;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 8px 48px rgba(0, 0, 0, 0.5);
+            animation: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        @keyframes rise {
+            from { opacity: 0; transform: translateY(24px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .pin {
+            width: 48px;
+            height: 48px;
+            background: #e8ff47;
+            border-radius: 50% 50% 50% 0;
+            transform: rotate(-45deg);
+            margin: 0 auto 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(232, 255, 71, 0.3);
+        }
+
+        .pin::after {
+            content: '';
+            width: 16px;
+            height: 16px;
+            background: #1a1a1a;
+            border-radius: 50%;
+            transform: rotate(45deg);
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: #f0f0f0;
+            text-align: center;
+            margin-bottom: 0.4rem;
+        }
+
+        .sub {
+            text-align: center;
+            color: #555;
+            font-size: 0.85rem;
+            font-weight: 300;
+            margin-bottom: 2.5rem;
+            letter-spacing: 0.04em;
+        }
+
+        label {
+            display: block;
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #555;
+            margin-bottom: 0.5rem;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 0.9rem 1.1rem;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            letter-spacing: 0.1em;
+            color: #f0f0f0;
+            background: #111;
+            border: 2px solid #2a2a2a;
+            border-radius: 12px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input[type="text"]::placeholder {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1rem;
+            color: #333;
+            letter-spacing: 0.06em;
+        }
+
+        input[type="text"]:focus {
+            border-color: #e8ff47;
+        }
+
+        button {
+            margin-top: 1.25rem;
+            width: 100%;
+            padding: 0.9rem;
+            background: #e8ff47;
+            color: #0f0f0f;
+            border: none;
+            border-radius: 12px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: filter 0.2s, transform 0.15s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            filter: brightness(1.1);
+            box-shadow: 0 6px 24px rgba(232, 255, 71, 0.25);
+            transform: translateY(-2px);
+        }
+
+        button:active { transform: translateY(0); }
+    </style>
+</head>
+<body>
+<div class="card">
+    <div class="pin"></div>
+    <h1>Consulta de CEP</h1>
+    <p class="sub">Encontre qualquer endereço no Brasil</p>
+
+    <form action="index.php" method="post">
+        <label for="cep">Código Postal</label>
+        <input type="text" id="cep" name="cep" placeholder="00000-000" maxlength="9" inputmode="numeric" autocomplete="postal-code" required />
+        <button type="submit">Consultar</button>
+    </form>
+    <div>#resultado</div>
+</div>
+
+<script>
+    document.getElementById('cep').addEventListener('input', function () {
+        let v = this.value.replace(/\D/g, '').slice(0, 8);
+        if (v.length > 5) v = v.slice(0, 5) + '-' + v.slice(5);
+        this.value = v;
+    });
+</script>
+</body>
+</html>
